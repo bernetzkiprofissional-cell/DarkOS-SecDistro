@@ -48,11 +48,16 @@ HTML_PAGE = """
     <style>
         body { background: #080c14; color: #38bdf8; font-family: monospace; padding: 15px; max-width: 900px; margin: auto; }
         h1 { color: #f43f5e; text-align: center; font-size: 22px; }
-        pre { background: #020617; color: #4ade80; padding: 15px; border-radius: 6px; border: 1px solid #1e293b; height: 400px; overflow-y: scroll; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; }
+        pre { background: #020617; color: #4ade80; padding: 15px; border-radius: 6px; border: 1px solid #1e293b; height: 350px; overflow-y: scroll; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; }
         .input-group { display: flex; margin-top: 10px; gap: 10px; }
         input[type="text"] { flex: 1; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 12px; font-size: 16px; border-radius: 4px; }
         button { background: #e11d48; color: white; border: none; padding: 12px 24px; font-size: 16px; cursor: pointer; border-radius: 4px; font-weight: bold; }
         button:hover { background: #be123c; }
+        .shortcuts { margin-top: 15px; background: #0f172a; padding: 12px; border-radius: 6px; border: 1px solid #1e293b; }
+        .shortcuts h3 { margin: 0 0 10px 0; color: #38bdf8; font-size: 14px; text-align: center; }
+        .btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+        .shortcut-btn { background: #1e293b; color: #38bdf8; border: 1px solid #334155; padding: 8px 12px; border-radius: 4px; cursor: pointer; text-align: left; font-family: monospace; font-size: 13px; }
+        .shortcut-btn:hover { background: #334155; color: #fff; border-color: #38bdf8; }
         .hints { margin-top: 10px; font-size: 13px; color: #94a3b8; text-align: center; }
     </style>
 </head>
@@ -61,11 +66,22 @@ HTML_PAGE = """
     <pre id="terminal"></pre>
     <form id="cmdForm" onsubmit="sendCommand(event)">
         <div class="input-group">
-            <input type="text" id="cmdInput" placeholder="Digite comando (ex: python3 dark_brendon.py ou /help)..." autocomplete="off" autofocus>
+            <input type="text" id="cmdInput" placeholder="Digite comando ou clique em um atalho abaixo..." autocomplete="off" autofocus>
             <button type="submit">Enviar</button>
         </div>
     </form>
-    <div class="hints">Dica: Digite <b>python3 dark_brendon.py</b> para entrar no DarkOS.</div>
+
+    <div class="shortcuts">
+        <h3>⚡ Comandos Rápidos (Clique para executar)</h3>
+        <div class="btn-grid">
+            <button class="shortcut-btn" onclick="runCmd('python3 dark_brendon.py')">▶ python3 dark_brendon.py</button>
+            <button class="shortcut-btn" onclick="runCmd('ls -la')">📂 ls -la</button>
+            <button class="shortcut-btn" onclick="runCmd('clear')">🧹 clear</button>
+            <button class="shortcut-btn" onclick="runCmd('pwd')">📍 pwd</button>
+        </div>
+    </div>
+
+    <div class="hints">Dica: Você pode digitar comandos normalmente ou clicar nos botões acima.</div>
 
     <script>
         const term = document.getElementById('terminal');
@@ -84,16 +100,21 @@ HTML_PAGE = """
 
         setInterval(fetchOutput, 500);
 
-        function sendCommand(e) {
-            e.preventDefault();
-            const cmd = input.value;
+        function runCmd(cmdStr) {
             fetch('/send', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({command: cmd})
+                body: JSON.stringify({command: cmdStr})
             }).then(() => {
-                input.value = '';
+                input.focus();
             });
+        }
+
+        function sendCommand(e) {
+            e.preventDefault();
+            const cmd = input.value;
+            runCmd(cmd);
+            input.value = '';
         }
     </script>
 </body>
@@ -107,7 +128,6 @@ def index():
 @app.route("/output")
 def get_output():
     with buffer_lock:
-        # Limpa ANSI escape codes básicos se necessário ou manda cru
         text = output_buffer.decode("utf-8", errors="ignore")
     return {"output": text}
 
