@@ -1,0 +1,3 @@
+root:x:0:
+dark:x:1000:
+sudo:x:27:dark

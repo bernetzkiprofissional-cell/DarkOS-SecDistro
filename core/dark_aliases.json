@@ -1,0 +1,7 @@
+{
+  "phantom-list": "ls -la",
+  "dark-recon": "netstat -tuln",
+  "stealth-whoami": "whoami",
+  "core-leak": "uname -a",
+  "hide-tracks": "history -c && clear"
+}

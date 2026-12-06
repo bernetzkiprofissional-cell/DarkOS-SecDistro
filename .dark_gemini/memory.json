@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "text": "O usuário está construindo o DarkOS / DarkDistro, um sistema operacional e shell customizado (DarkOS-SecDistro) com comandos proprietários e mapeamento de comandos customizados (dark_aliases.json, dark_shell.py) para privacidade extrema.",
+   "scope": "global",
+   "cat": "",
+   "time": "2026-12-05 17:43"
+  }
+ ],
+ "next": 2
+}

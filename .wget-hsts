@@ -1,0 +1,12 @@
+# HSTS 1.0 Known Hosts database for GNU Wget.
+# Edit at your own risk.
+# <hostname>	<port>	<incl. subdomains>	<created>	<max-age>
+gitlab.com	0	0	1791940760	31536000
+offs.ec	0	0	1791940685	1209600
+bitly.com	0	0	1791940685	31536000
+about.gitlab.com	0	0	1791940760	31536000
+www.mediafire.com	0	0	1792958275	0
+archive.org	0	0	1792958228	15724800
+kali.org	0	0	1792957951	2592000
+www.kali.org	0	0	1792957952	2592000
+tinyurl.com	0	1	1792958031	31536000

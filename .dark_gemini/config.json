@@ -1,0 +1,16 @@
+{
+  "keys": [
+    {
+      "name": "key1",
+      "key": "AIzaSyDcfGy2icl15zA9wdhR1YOiO9BXwU10WaM",
+      "added": "2026-12-01 12:40"
+    }
+  ],
+  "active": 0,
+  "model": "gemini-3.5-flash-lite",
+  "verified": {
+    "XwU10WaM": 1796560934.789052
+  },
+  "setup_tried": true,
+  "voice": false
+}

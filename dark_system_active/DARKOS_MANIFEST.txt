@@ -1,0 +1,12 @@
+DARKOS / DARKDISTRO - SECURE SYSTEM DOCUMENTATION
+Generated: 2026-12-05 21:02:15.657613
+Architecture: AArch64 / Termux Hybrid Bare-Metal & Python Core
+Security: SHA3-512 Master Key Derivation, Custom OTG Shield, Dynamic Aliases
+
+COMPONENTS:
+1. dark_os_kernel.py: Kernel principal com FS cifrado (dark_os_fs.dat).
+2. dark_os_kernel.c: Protótipo C bare-metal sem stdlib com _start próprio.
+3. dark_net.py: Camada de protocolo de rede proprietário com nonces.
+4. dark_shell.py: Shell interativo customizado com motor de remapeamento.
+5. dark_aliases.json: Arquivo de comandos camuflados do usuário.
+6. dark_otg_shield.py: Monitor e blindagem de dispositivos OTG / pendrives.
